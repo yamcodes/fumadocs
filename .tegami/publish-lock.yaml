@@ -1,18 +1,15 @@
 core:changelogs:
-  - content: "---\npackages:\n  npm:@fumadocs/api-docs:\n    type: patch\n---\n\n## Rewrite union detector\n\nUse a simplified JSON schema validator to identify the active tab of an union field in playground UI.\n"
-    filename: 2026-07-16-mrne565q.md
-    v: 0.0.0
-  - content: "---\npackages:\n  npm:fumadocs-openapi:\n    type: patch\n---\n\n## Harden `createProxy()` against SSRF\n\n- `allowedOrigins` now defaults to the proxy route's own origin, so an unconfigured proxy is same-origin only instead of an open proxy. A warning is logged when neither `allowedOrigins` nor `filterRequest` is set.\n- The allowlist is now enforced on redirects: an allowed upstream can no longer redirect the proxy to a disallowed origin.\n\n## `allowedOrigins` regex support\n\n`allowedOrigins` entries can now be a `RegExp` in addition to an exact origin string.\n\n## Fix proxy decoding\n\nFix `ERR_CONTENT_DECODING_FAILED` for compressed upstream responses: the stale `content-encoding`/`content-length` headers are now dropped, since `fetch()` already decodes the body before it is proxied back.\n"
-    filename: 2026-07-16-proxy-ssrf.md
+  - content: "---\npackages:\n  npm:@fumadocs/base-ui:\n    type: patch\n---\n\n## Fix invalid list semantics in Home layout navbar\n\n`NavigationMenu.List` in the Home layout header defaults to a `<ul>`, but its direct children (nav title link, link groups, control clusters) are not `<li>` elements, which is an accessibility violation (axe `list`, serious) on every page using `HomeLayout`. Render it as a `<div>` instead — the same intent as the Radix UI variant, which already renders its list as a non-`<ul>` element via `asChild`.\n"
+    filename: 2026-07-17-navlist-a11y.md
     v: 0.0.0
 core:packages:
+  - id: npm:@fumadocs/api-docs
+    updated: false
   - id: npm:@fumadocs/asyncapi
-    updated: true
-  - id: npm:@fumadocs/base-ui
     updated: false
   - changelogIds:
-      - 2026-07-16-mrne565q.md
-    id: npm:@fumadocs/api-docs
+      - 2026-07-17-navlist-a11y.md
+    id: npm:@fumadocs/base-ui
     updated: true
   - id: npm:@fumadocs/basehub
     updated: false
@@ -23,11 +20,11 @@ core:packages:
   - id: npm:@fumadocs/content-collections
     updated: false
   - id: npm:fumadocs-core
-    updated: false
+    updated: true
   - id: npm:create-fumadocs-app
-    updated: false
+    updated: true
   - id: npm:create-fumadocs-versions
-    updated: false
+    updated: true
   - id: npm:fumadocs-docgen
     updated: false
   - id: npm:fumadocs-epub
@@ -42,16 +39,14 @@ core:packages:
     updated: false
   - id: npm:fumadocs-obsidian
     updated: false
-  - changelogIds:
-      - 2026-07-16-proxy-ssrf.md
-    id: npm:fumadocs-openapi
-    updated: true
+  - id: npm:fumadocs-openapi
+    updated: false
   - id: npm:fumadocs-preview
     updated: false
   - id: npm:fumadocs-python
     updated: false
   - id: npm:fumadocs-ui
-    updated: false
+    updated: true
   - id: npm:@fumadocs/sanity
     updated: false
   - id: npm:@fumadocs/satteri
@@ -71,9 +66,9 @@ core:packages:
   - id: npm:@fumadocs/vite
     updated: false
 npm:packages:
+  - id: npm:@fumadocs/api-docs
   - id: npm:@fumadocs/asyncapi
   - id: npm:@fumadocs/base-ui
-  - id: npm:@fumadocs/api-docs
   - id: npm:@fumadocs/basehub
   - id: npm:@fumadocs/cli
   - id: npm:@fumadocs/content
@@ -101,7 +96,33 @@ npm:packages:
   - id: npm:fumadocs-twoslash
   - id: npm:fumadocs-typescript
   - id: npm:@fumadocs/vite
+  - id: npm:vite-data
   - id: npm:docs
+  - id: npm:example-astro
   - id: npm:example-asyncapi
+  - id: npm:example-base-ui
+  - id: npm:example-content-collections
+  - id: npm:example-i18n
+  - id: npm:example-marble-cms
+  - id: npm:example-next
+  - id: npm:example-next-local-md
+  - id: npm:example-next-min
+  - id: npm:example-next-shadcn
+  - id: npm:example-next-static
+  - id: npm:example-obsidian
   - id: npm:example-openapi
+  - id: npm:example-python
+  - id: npm:example-react-router
+  - id: npm:example-react-router-i18n
+  - id: npm:example-react-router-min
+  - id: npm:example-react-router-rsc
+  - id: npm:example-tanstack-start
+  - id: npm:example-react-router-spa
+  - id: npm:example-tanstack-start-i18n
+  - id: npm:example-tanstack-start-local-md
+  - id: npm:example-tanstack-start-min
   - id: npm:example-tanstack-start-openapi
+  - id: npm:example-tanstack-start-spa
+  - id: npm:example-tanstack-start-story
+  - id: npm:example-waku
+  - id: npm:example-waku-i18n
